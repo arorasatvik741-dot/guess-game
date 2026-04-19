@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guess Game Pro</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:radial-gradient(circle at top,#1e3c72,#000);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:15px;
+text-align:center;
+backdrop-filter:blur(10px);
+width:300px;
+box-shadow:0 0 20px rgba(0,255,150,0.2);
+}
+
+h2{
+margin-bottom:10px;
+color:#00ff88;
+}
+
+input{
+width:80%;
+padding:12px;
+font-size:18px;
+border:none;
+border-radius:8px;
+text-align:center;
+outline:none;
+}
+
+button{
+padding:12px 18px;
+margin:10px 5px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+.guess{
+background:#00ff88;
+color:black;
+}
+
+.reset{
+background:#ff4444;
+color:white;
+}
+
+#msg{
+margin-top:15px;
+font-size:18px;
+min-height:25px;
+}
+
+/* WIN ANIMATION */
+.win{
+animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(1);}
+50%{transform:scale(1.3);}
+100%{transform:scale(1);}
+}
+
+/* THALA MODE */
+.thala{
+background:linear-gradient(45deg,#00ff88,#00c3ff) !important;
+transition:0.5s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Guess The Number</h2>
+<p>(1 - 50)</p>
+
+<input id="inp" type="number" placeholder="Enter number">
+
+<br>
+
+<button class="guess" onclick="check()">GUESS</button>
+<button class="reset" onclick="reset()">RESET</button>
+
+<p id="msg">Start playing...</p>
+
+<audio id="sound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+
+</div>
+
+<script>
+
+let num = Math.floor(Math.random()*50)+1;
+
+// 🎯 ENTER KEY SUPPORT
+document.addEventListener("keydown", function(e){
+if(e.key === "Enter"){
+check();
+}
+});
+
+function check(){
+
+let val = Number(document.getElementById("inp").value);
+
+if(val == num){
+
+document.getElementById("msg").innerText = "🎉 YOU WON!";
+document.getElementById("msg").classList.add("win");
+
+// sound
+document.getElementById("sound").play();
+
+// thala effect
+document.body.classList.add("thala");
+
+// message delay
+setTimeout(()=>{
+document.getElementById("msg").innerText = "THALA FOR A REASON 🔥";
+},800);
+
+// reset effects
+setTimeout(()=>{
+document.body.classList.remove("thala");
+document.getElementById("msg").classList.remove("win");
+},3000);
+
+}
+
+else if(val > num){
+document.getElementById("msg").innerText = "📉 Too High!";
+}
+else{
+document.getElementById("msg").innerText = "📈 Too Low!";
+}
+
+}
+
+function reset(){
+num = Math.floor(Math.random()*50)+1;
+document.getElementById("msg").innerText = "New Game Started!";
+document.getElementById("inp").value = "";
+}
+
+</script>
+
+</body>
+</html>
